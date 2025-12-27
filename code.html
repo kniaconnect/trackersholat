@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Layar Pencatatan Sholat</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#111813",
+                        "surface-dark": "#1c2620",
+                        "surface-highlight": "#28392e",
+                        "text-secondary": "#9db9a6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'islamic-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2313ec5b' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Custom radio button styles */
+        .custom-radio:checked + div {
+            border-color: #13ec5b;
+            background-color: rgba(19, 236, 91, 0.05);
+        }
+        .custom-radio:checked + div .radio-circle {
+            background-color: #13ec5b;
+            border-color: #13ec5b;
+        }
+        .custom-radio:checked + div .radio-circle-inner {
+            opacity: 1;
+        }
+        
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13ec5b;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13ec5b;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden selection:bg-primary selection:text-background-dark">
+<div class="relative flex h-full min-h-screen w-full flex-col bg-islamic-pattern">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center bg-background-dark/95 backdrop-blur-md px-4 py-3 justify-between border-b border-surface-highlight">
+<button class="text-white flex size-10 items-center justify-center rounded-full hover:bg-surface-highlight transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Catatan Ibadah</h1>
+<button class="flex h-10 items-center justify-center rounded-full px-4 text-primary text-sm font-bold bg-primary/10 hover:bg-primary/20 transition-all">
+                Simpan
+            </button>
+</header>
+<!-- Date Navigator -->
+<div class="flex flex-col gap-2 pt-4 pb-2 bg-background-dark relative z-10">
+<div class="flex items-center justify-center gap-4 px-4">
+<button class="text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-white text-base font-bold">12 Ramadhan 1445</span>
+<span class="text-text-secondary text-xs font-medium">Minggu, 24 Maret 2024</span>
+</div>
+<button class="text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Week Strip (Simplified from provided component) -->
+<div class="flex justify-between px-4 mt-4 mb-2">
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">S</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">9</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">S</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">10</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">R</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">11</div>
+</div>
+<!-- Active Day -->
+<div class="flex flex-col items-center gap-2">
+<span class="text-xs font-bold text-primary">K</span>
+<div class="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-background-dark shadow-[0_0_15px_rgba(19,236,91,0.4)]">12</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">J</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">13</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">S</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">14</div>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<span class="text-xs font-medium text-text-secondary">M</span>
+<div class="flex size-9 items-center justify-center rounded-full text-sm font-bold text-white">15</div>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-6 p-4 pb-24 overflow-y-auto">
+<!-- Sholat Fardhu Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">mosque</span>
+                        Sholat Fardhu
+                    </h2>
+<span class="text-xs font-bold bg-surface-highlight text-primary px-2 py-1 rounded">Score: 80</span>
+</div>
+<!-- Prayer Tabs -->
+<div class="w-full overflow-x-auto no-scrollbar pb-1">
+<div class="flex min-w-full rounded-xl bg-surface-highlight p-1">
+<label class="flex-1 min-w-[80px] cursor-pointer">
+<input class="peer sr-only" name="prayer_tab" type="radio" value="Subuh"/>
+<div class="flex h-9 w-full items-center justify-center rounded-lg px-3 text-sm font-medium text-text-secondary transition-all peer-checked:bg-background-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Subuh
+                            </div>
+</label>
+<label class="flex-1 min-w-[80px] cursor-pointer">
+<input checked="" class="peer sr-only" name="prayer_tab" type="radio" value="Dzuhur"/>
+<div class="flex h-9 w-full items-center justify-center rounded-lg px-3 text-sm font-medium text-text-secondary transition-all peer-checked:bg-background-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Dzuhur
+                            </div>
+</label>
+<label class="flex-1 min-w-[80px] cursor-pointer">
+<input class="peer sr-only" name="prayer_tab" type="radio" value="Asar"/>
+<div class="flex h-9 w-full items-center justify-center rounded-lg px-3 text-sm font-medium text-text-secondary transition-all peer-checked:bg-background-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Asar
+                            </div>
+</label>
+<label class="flex-1 min-w-[80px] cursor-pointer">
+<input class="peer sr-only" name="prayer_tab" type="radio" value="Maghrib"/>
+<div class="flex h-9 w-full items-center justify-center rounded-lg px-3 text-sm font-medium text-text-secondary transition-all peer-checked:bg-background-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Maghrib
+                            </div>
+</label>
+<label class="flex-1 min-w-[80px] cursor-pointer">
+<input class="peer sr-only" name="prayer_tab" type="radio" value="Isya"/>
+<div class="flex h-9 w-full items-center justify-center rounded-lg px-3 text-sm font-medium text-text-secondary transition-all peer-checked:bg-background-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Isya
+                            </div>
+</label>
+</div>
+</div>
+<!-- Quality Selection Grid -->
+<div class="flex flex-col gap-3" role="radiogroup">
+<label class="cursor-pointer group">
+<input class="custom-radio sr-only" name="fardhu_quality" type="radio" value="jamaah_masjid"/>
+<div class="flex items-center gap-4 rounded-xl border border-surface-highlight bg-surface-dark p-4 transition-all hover:border-primary/50">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Tepat waktu berjamaah di masjid</p>
+<p class="text-text-secondary text-xs font-normal">Score tertinggi (100)</p>
+</div>
+<div class="radio-circle size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors">
+<div class="radio-circle-inner size-2.5 bg-background-dark rounded-full opacity-0 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input checked="" class="custom-radio sr-only" name="fardhu_quality" type="radio" value="masjid_masbuq"/>
+<div class="flex items-center gap-4 rounded-xl border border-surface-highlight bg-surface-dark p-4 transition-all hover:border-primary/50">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Sholat di masjid masbuq</p>
+<p class="text-text-secondary text-xs font-normal">Score: 80</p>
+</div>
+<div class="radio-circle size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors">
+<div class="radio-circle-inner size-2.5 bg-background-dark rounded-full opacity-0 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="custom-radio sr-only" name="fardhu_quality" type="radio" value="tepat_sendiri"/>
+<div class="flex items-center gap-4 rounded-xl border border-surface-highlight bg-surface-dark p-4 transition-all hover:border-primary/50">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Sholat tepat waktu tidak di masjid</p>
+<p class="text-text-secondary text-xs font-normal">Score: 60</p>
+</div>
+<div class="radio-circle size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors">
+<div class="radio-circle-inner size-2.5 bg-background-dark rounded-full opacity-0 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="custom-radio sr-only" name="fardhu_quality" type="radio" value="tidak_tepat"/>
+<div class="flex items-center gap-4 rounded-xl border border-surface-highlight bg-surface-dark p-4 transition-all hover:border-primary/50">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Sholat tidak tepat waktu</p>
+<p class="text-text-secondary text-xs font-normal">Score: 40</p>
+</div>
+<div class="radio-circle size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors">
+<div class="radio-circle-inner size-2.5 bg-background-dark rounded-full opacity-0 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="custom-radio sr-only" name="fardhu_quality" type="radio" value="akhir_waktu"/>
+<div class="flex items-center gap-4 rounded-xl border border-surface-highlight bg-surface-dark p-4 transition-all hover:border-primary/50">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Sholat di akhir waktu</p>
+<p class="text-text-secondary text-xs font-normal">Score: 20</p>
+</div>
+<div class="radio-circle size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors">
+<div class="radio-circle-inner size-2.5 bg-background-dark rounded-full opacity-0 transition-opacity"></div>
+</div>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="custom-radio sr-only" name="fardhu_quality" type="radio" value="tidak_sholat"/>
+<div class="flex items-center gap-4 rounded-xl border border-red-900/30 bg-red-950/10 p-4 transition-all hover:border-red-500/50 has-[:checked]:border-red-500 has-[:checked]:bg-red-900/20">
+<div class="flex-1">
+<p class="text-white text-sm font-bold leading-normal mb-0.5">Tidak sholat</p>
+<p class="text-red-400 text-xs font-normal">Score: 0</p>
+</div>
+<div class="size-5 rounded-full border-2 border-surface-highlight flex items-center justify-center transition-colors group-has-[:checked]:border-red-500 group-has-[:checked]:bg-red-500">
+<div class="size-2.5 bg-background-dark rounded-full opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</label>
+</div>
+</section>
+<div class="h-px bg-surface-highlight w-full my-2"></div>
+<!-- Sholat Sunnah Section -->
+<section class="flex flex-col gap-4">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">stars</span>
+                    Sholat Sunnah
+                </h2>
+<div class="flex flex-col gap-3">
+<!-- Toggle Item -->
+<label class="relative flex items-center justify-between cursor-pointer rounded-xl bg-surface-dark p-4 border border-surface-highlight">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-surface-highlight flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">sunny</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-white">Sholat Dhuha</span>
+<span class="block text-xs text-text-secondary">Pagi hari</span>
+</div>
+</div>
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[18px] after:right-[40px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<!-- Toggle Item -->
+<label class="relative flex items-center justify-between cursor-pointer rounded-xl bg-surface-dark p-4 border border-surface-highlight">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-surface-highlight flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">nights_stay</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-white">Tahajjud</span>
+<span class="block text-xs text-text-secondary">Sepertiga malam</span>
+</div>
+</div>
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[18px] after:right-[40px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<!-- Toggle Item -->
+<label class="relative flex items-center justify-between cursor-pointer rounded-xl bg-surface-dark p-4 border border-surface-highlight">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-surface-highlight flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">history_edu</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-white">Rawatib</span>
+<span class="block text-xs text-text-secondary">Qobliyah / Ba'diyah</span>
+</div>
+</div>
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[18px] after:right-[40px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<!-- Toggle Item -->
+<label class="relative flex items-center justify-between cursor-pointer rounded-xl bg-surface-dark p-4 border border-surface-highlight">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-surface-highlight flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">auto_awesome</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-white">Witir</span>
+<span class="block text-xs text-text-secondary">Penutup malam</span>
+</div>
+</div>
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-highlight peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[18px] after:right-[40px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</section>
+</main>
+<!-- Floating Submit Button Container -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent backdrop-blur-[2px] z-50">
+<button class="w-full bg-primary hover:bg-[#0fd650] text-background-dark font-extrabold text-base py-4 rounded-xl shadow-[0_0_20px_rgba(19,236,91,0.3)] flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+<span class="material-symbols-outlined">save</span>
+                Simpan Catatan
+            </button>
+</div>
+</div>
+</body></html>
